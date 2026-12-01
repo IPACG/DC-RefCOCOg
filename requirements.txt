@@ -1,0 +1,3 @@
+# Shared dependencies for data preparation. See docs/reproduction.md for the model environments.
+Pillow
+requests
