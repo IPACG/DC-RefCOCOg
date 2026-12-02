@@ -51,30 +51,53 @@ Run LoRA fine-tuning with `python -m scripts.train_vqa` and yes/no evaluation wi
 
 ## 📊 Reported results
 
-Percentages are from Tables 5 and 6 of the paper.
+All metric values are percentages. The overall results use the filtered validation and test splits.
 
-| Task | Setting | Validation | Test |
-| --- | --- | ---: | ---: |
-| REC `acc_cf` | Pretrained | 42.96 | 42.33 |
-| REC `acc_cf` | RefCOCOg fine-tuning | 47.69 | 48.17 |
-| REC `acc_cf` | DC-RefCOCOg fine-tuning | 67.65 | 67.67 |
-| VQA accuracy | Pretrained | 78.05 | 77.97 |
-| VQA accuracy | RefCOCOg-RNS fine-tuning | 64.27 | 63.95 |
-| VQA accuracy | DC-RefCOCOg fine-tuning | 85.44 | 84.88 |
+### Overall REC (Table 5)
 
-### Qualitative comparison
+MM-Grounding-DINO uses a fixed score threshold of 0.5.
 
-**Referring expression comprehension (Figure 4a)**
+| Split | Fine-tuning data | Strategy | Pos. acc. | Neg. acc. | ACC-CF |
+| --- | --- | --- | ---: | ---: | ---: |
+| Validation | — | Pretrained | 53.19 | 32.32 | 42.96 |
+| Validation | RefCOCOg | Standard FT | **73.30** | 21.03 | 47.69 |
+| Validation | DC-RefCOCOg | Counterfactual FT | 55.39 | **80.42** | **67.65** |
+| Test | — | Pretrained | 53.24 | 30.99 | 42.33 |
+| Test | RefCOCOg | Standard FT | **74.08** | 21.27 | 48.17 |
+| Test | DC-RefCOCOg | Counterfactual FT | 56.75 | **79.00** | **67.67** |
 
-![REC examples comparing ground truth and model predictions from pretrained, RefCOCOg fine-tuned, and DC-RefCOCOg fine-tuned MM-Grounding-DINO](assets/qualitative-rec.png)
+### Overall binary VQA (Table 6)
 
-Green boxes mark ground truth. Blue boxes mark predictions.
+| Split | Fine-tuning data | Strategy | Accuracy | F1 (yes) | Recall (yes) | Recall (no) |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Validation | — | Pretrained | 78.05 | 79.93 | 85.68 | 70.10 |
+| Validation | RefCOCOg-RNS | Random-negative FT | 64.27 | 73.75 | **98.43** | 28.71 |
+| Validation | DC-RefCOCOg | Counterfactual FT | **85.44** | **86.50** | 91.46 | **79.16** |
+| Test | — | Pretrained | 77.97 | 79.78 | 85.32 | 70.34 |
+| Test | RefCOCOg-RNS | Random-negative FT | 63.95 | 73.60 | **98.60** | 27.96 |
+| Test | DC-RefCOCOg | Counterfactual FT | **84.88** | **86.03** | 91.41 | **78.10** |
 
-**Binary visual question answering (Figure 4b)**
+### REC by intervention type (Table 7)
 
-![Binary VQA examples showing yes or no responses from pretrained, RefCOCOg-RNS fine-tuned, and DC-RefCOCOg fine-tuned Qwen2.5-VL-3B](assets/qualitative-vqa.png)
+MM-Grounding-DINO fine-tuned on DC-RefCOCOg. Results use the filtered test split and the any-box localization rule at a score threshold of 0.5.
 
-Check marks and crosses indicate correct and incorrect responses.
+| Type | #Train | #Test | Pos. acc. | Neg. acc. | ACC-CF |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Color | 25,985 | 4,946 | 67.34 | 87.01 | 77.17 |
+| Gender | 5,361 | 4,268 | 65.84 | 77.55 | 71.70 |
+| Material | 2,095 | 432 | 51.85 | 81.94 | 66.90 |
+| Number | 271 | 114 | 31.58 | 75.44 | 53.51 |
+
+### Binary VQA by intervention type (Table 8)
+
+Qwen2.5-VL-3B fine-tuned on DC-RefCOCOg. Results use the paired test set before filtering.
+
+| Type | #Train | #Test | Accuracy | F1 (yes) | Recall (yes) | Recall (no) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Color | 25,985 | 4,828 | 89.13 | 89.42 | 91.92 | 86.33 |
+| Gender | 5,361 | 4,242 | 88.38 | 88.94 | 93.49 | 83.26 |
+| Material | 2,095 | 418 | 86.84 | 87.12 | 89.00 | 84.69 |
+| Number | 271 | 110 | 74.55 | 78.13 | 90.91 | 58.18 |
 
 ## 🔎 Diagnostics
 

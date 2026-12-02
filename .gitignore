@@ -30,5 +30,3 @@ __pycache__/
 
 # Paper figures embedded in README.
 !/assets/pipeline.png
-!/assets/qualitative-rec.png
-!/assets/qualitative-vqa.png
